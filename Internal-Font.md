@@ -23,6 +23,10 @@ You can select an encoding by passing the constant from the table above to selec
     // Select 8x16 internal font with Latin 2 (Eastern Europe) encoding
     tft.selectInternalFont(RA8875_FONT_ENCODING_8859_2);
 
+The above encodings do not define any glyphs for chracters in the range 0-31 (0x0-0x1f), due to them being control characters, but Raio has placed the first 32 symbols from the [IBM BIOS character set](https://en.wikipedia.org/wiki/Code_page_437) in those locations. Note that the `print` and `println` methods will interpret some of these characters, like CR/LF, as control characters. If you really want to display them, you can use the `putChar` or `putChars` methods.
+
+Also, the ISO Latin 1 encoding makes the extra characters from [Windows code page 1252](https://en.wikipedia.org/wiki/Windows-1252) available in the normally-empty 128-159 (0x80-0x9f) range.
+
 ## Scaling
 
 Although the internal font is only available in one size, fonts can be scaled by a factor of 1 to 4. Scaling the font up will make it larger, but blockier. You can also control the scaling in the horizontal and vertical directions independently.
